@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adverbios de Frecuencia - ELE A1-A2</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+        
+        .infografia {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(50, 75, 200, 0.08);
+            overflow: hidden;
+            padding: 50px;
+            position: relative;
+        }
+        
+        /* Elementos decorativos */
+        .decoracion {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .deco-1 { width: 120px; height: 120px; background: #4a6fff; top: -40px; right: -40px; }
+        .deco-2 { width: 80px; height: 80px; background: #ff6b8b; bottom: 30px; left: -30px; }
+        .deco-3 { width: 60px; height: 60px; background: #00d2b8; top: 50%; right: 20px; }
+        
+        .contenido {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .titulo-principal {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 52px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #3a5fcd, #6a8eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitulo {
+            text-align: center;
+            color: #6c7b95;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        /* Sistema de escalera visual */
+        .escalera-frecuencias {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            margin-left: 60px;
+        }
+        
+        .escalera-frecuencias::before {
+            content: '';
+            position: absolute;
+            left: -40px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #4cd964, #ff9500, #ff3b30);
+            border-radius: 2px;
+        }
+        
+        .nivel-frecuencia {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 18px;
+            padding: 22px 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            border-left: 6px solid;
+            position: relative;
+        }
+        
+        .nivel-frecuencia:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Colores según frecuencia */
+        .nivel-100 { border-color: #4cd964; background: linear-gradient(90deg, #f0fff4, #ffffff); }
+        .nivel-95 { border-color: #5ac8fa; background: linear-gradient(90deg, #f0f9ff, #ffffff); }
+        .nivel-85 { border-color: #007aff; background: linear-gradient(90deg, #f0f7ff, #ffffff); }
+        .nivel-75 { border-color: #5856d6; background: linear-gradient(90deg, #f5f4ff, #ffffff); }
+        .nivel-50 { border-color: #ff9500; background: linear-gradient(90deg, #fff9f0, #ffffff); }
+        .nivel-25 { border-color: #ff5e3a; background: linear-gradient(90deg, #fff5f0, #ffffff); }
+        .nivel-15 { border-color: #ff3b30; background: linear-gradient(90deg, #fff0f0, #ffffff); }
+        .nivel-0 { border-color: #8e8e93; background: linear-gradient(90deg, #f8f8f8, #ffffff); }
+        
+        /* Porcentaje */
+        .porcentaje {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            min-width: 80px;
+            text-align: center;
+            margin-right: 25px;
+        }
+        
+        .nivel-100 .porcentaje { color: #4cd964; }
+        .nivel-95 .porcentaje { color: #5ac8fa; }
+        .nivel-85 .porcentaje { color: #007aff; }
+        .nivel-75 .porcentaje { color: #5856d6; }
+        .nivel-50 .porcentaje { color: #ff9500; }
+        .nivel-25 .porcentaje { color: #ff5e3a; }
+        .nivel-15 .porcentaje { color: #ff3b30; }
+        .nivel-0 .porcentaje { color: #8e8e93; }
+        
+        /* Icono */
+        .icono-container {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            font-size: 26px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .nivel-100 .icono-container { background: #4cd964; color: white; }
+        .nivel-95 .icono-container { background: #5ac8fa; color: white; }
+        .nivel-85 .icono-container { background: #007aff; color: white; }
+        .nivel-75 .icono-container { background: #5856d6; color: white; }
+        .nivel-50 .icono-container { background: #ff9500; color: white; }
+        .nivel-25 .icono-container { background: #ff5e3a; color: white; }
+        .nivel-15 .icono-container { background: #ff3b30; color: white; }
+        .nivel-0 .icono-container { background: #8e8e93; color: white; }
+        
+        /* Contenido texto */
+        .texto-frecuencia {
+            flex-grow: 1;
+        }
+        
+        .adverbio {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            letter-spacing: -0.3px;
+        }
+        
+        .ejemplo {
+            font-size: 18px;
+            color: #5d6d7e;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+        
+        /* Barra de frecuencia visual */
+        .barra-visual {
+            width: 120px;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        .barra-llenado {
+            height: 100%;
+            border-radius: 5px;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .nivel-100 .barra-llenado { width: 100%; background: #4cd964; }
+        .nivel-95 .barra-llenado { width: 95%; background: #5ac8fa; }
+        .nivel-85 .barra-llenado { width: 85%; background: #007aff; }
+        .nivel-75 .barra-llenado { width: 75%; background: #5856d6; }
+        .nivel-50 .barra-llenado { width: 50%; background: #ff9500; }
+        .nivel-25 .barra-llenado { width: 25%; background: #ff5e3a; }
+        .nivel-15 .barra-llenado { width: 15%; background: #ff3b30; }
+        .nivel-0 .barra-llenado { width: 0%; background: #8e8e93; }
+        
+        /* Footer principal */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid #edf2f7;
+            color: #8a94a6;
+            font-size: 14px;
+            font-weight: 400;
+        }
+        
+        .leyenda {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .leyenda-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+        
+        .leyenda-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        /* Licencia CC0 pequeña al final */
+        .cc0-license {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 11px;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .cc0-title {
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+        
+        .cc0-badge {
+            display: inline-block;
+            background: #475569;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        .cc0-link {
+            color: #4a6fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .cc0-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .infografia {
+                padding: 25px;
+                border-radius: 20px;
+            }
+            
+            .titulo-principal {
+                font-size: 36px;
+            }
+            
+            .escalera-frecuencias {
+                margin-left: 40px;
+            }
+            
+            .nivel-frecuencia {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+            
+            .porcentaje, .icono-container {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .barra-visual {
+                margin-left: 0;
+                margin-top: 15px;
+                width: 100%;
+            }
+            
+            .leyenda {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+        }
+        
+        /* Estilos para impresión/PDF */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            
+            .infografia {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 20px !important;
+                max-width: 100% !important;
+            }
+            
+            .nivel-frecuencia:hover {
+                transform: none !important;
+            }
+            
+            .decoracion {
+                display: none !important;
+            }
+            
+            .cc0-license {
+                page-break-inside: avoid;
+                border: 1px solid #ccc !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="infografia">
+        <div class="decoracion deco-1"></div>
+        <div class="decoracion deco-2"></div>
+        <div class="decoracion deco-3"></div>
+        
+        <div class="contenido">
+            <h1 class="titulo-principal">ADVERBIOS DE FRECUENCIA</h1>
+            <p class="subtitulo">De más frecuente a menos frecuente • Nivel A1-A2</p>
+            
+            <div class="escalera-frecuencias">
+                <!-- Nivel 100% -->
+                <div class="nivel-frecuencia nivel-100">
+                    <div class="porcentaje">100%</div>
+                    <div class="icono-container">✅</div>
+                    <div class="texto-frecuencia">
+                        <div class="adverbio">SIEMPRE</div>
+                        <p class="ejemplo">Siempre me levanto a las 8 de la mañana</p>
+                    </div>
+                    <div class="barra-visual">
+                        <div class="barra-llenado"></div>
+                    </div>
+                </div>
+                
+                <!-- Nivel 95% -->
+                <div class="nivel-frecuencia nivel-95">
+                    <div class="porcentaje">95%</div>
+                    <div class="icono-container">☕</div>
+                    <div class="texto-frecuencia">
+                        <div class="adverbio">CASI SIEMPRE</div>
+                        <p class="ejemplo">Casi siempre desayuno café con leche</p>
+                    </div>
+                    <div class="barra-visual">
+                        <div class="barra-llenado"></div>
+                    </div>
+                </div>
+                
+                <!-- Nivel 85% -->
+                <div class="nivel-frecuencia nivel-85">
+                    <div class="porcentaje">85%</div>
+                    <div class="icono-container">🧘</div>
+                    <div class="texto-frecuencia">
+                        <div class="adverbio">MUCHAS VECES</div>
+                        <p class="ejemplo">Muchas veces hago yoga por la mañana</p>
+                    </div>
+                    <div class="barra-visual">
+                        <div class="barra-llenado"></div>
+                    </div>
+                </div>
+                
+                <!-- Nivel 75% -->
+                <div class="nivel-frecuencia nivel-75">
+                    <div class="porcentaje">75%</div>
+                    <div class="icono-container">📚</div>
+                    <div class="texto-frecuencia">
+                        <div class="adverbio">A MENUDO</div>
+                        <p class="ejemplo">A menudo leo un libro en el autobús</p>
+                    </div>
+                    <div class="barra-visual">
+                        <div class="barra-llenado"></div>
+                    </div>
+                </div>
+                
+                <!-- Nivel 50% -->
+                <div class="nivel-frecuencia nivel-50">
+                    <div class="porcentaje">50%</div>
+                    <div class="icono-container">⏰</div>
+                    <div class="texto-frecuencia">
+                        <div class="adverbio">A VECES</div>
+                        <p class="ejemplo">A veces llego tarde a la oficina</p>
+                    </div>
+                    <div class="barra-visual">
+                        <div class="barra-llenado"></div>
+                    </div>
+                </div>
+                
+                <!-- Nivel 25% -->
+                <div class="nivel-frecuencia nivel-25">
+                    <div class="porcentaje">25%</div>
+                    <div class="icono-container">🌙</div>
+                    <div class="texto-frecuencia">
+                        <div class="adverbio">POCAS VECES</div>
+                        <p class="ejemplo">Pocas veces me acuesto tarde</p>
+                    </div>
+                    <div class="barra-visual">
+                        <div class="barra-llenado"></div>
+                    </div>
+                </div>
+                
+                <!-- Nivel 15% -->
+                <div class="nivel-frecuencia nivel-15">
+                    <div class="porcentaje">15%</div>
+                    <div class="icono-container">🚲</div>
+                    <div class="texto-frecuencia">
+                        <div class="adverbio">CASI NUNCA</div>
+                        <p class="ejemplo">Casi nunca monto en bicicleta</p>
+                    </div>
+                    <div class="barra-visual">
+                        <div class="barra-llenado"></div>
+                    </div>
+                </div>
+                
+                <!-- Nivel 0% -->
+                <div class="nivel-frecuencia nivel-0">
+                    <div class="porcentaje">0%</div>
+                    <div class="icono-container">🚫</div>
+                    <div class="texto-frecuencia">
+                        <div class="adverbio">NUNCA</div>
+                        <p class="ejemplo">Nunca como carne en el restaurante</p>
+                    </div>
+                    <div class="barra-visual">
+                        <div class="barra-llenado"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FOOTER CON LEYENDA -->
+            <div class="footer">
+                <p>Material didáctico para clases de Español como Lengua Extranjera (ELE)</p>
+                
+                <div class="leyenda">
+                    <div class="leyenda-item">
+                        <div class="leyenda-color" style="background: #4cd964;"></div>
+                        <span>Muy frecuente</span>
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="leyenda-color" style="background: #ff9500;"></div>
+                        <span>Frecuencia media</span>
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="leyenda-color" style="background: #ff3b30;"></div>
+                        <span>Poco frecuente</span>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 10px; font-size: 12px; color: #a0aec0;">
+                    Diseño optimizado para aprendizaje visual • Accesible desde cualquier dispositivo
+                </p>
+            </div>
+            
+            <!-- LICENCIA CC0 PEQUEÑA AL FINAL -->
+            <div class="cc0-license">
+                <div class="cc0-title">CC0 1.0 Universal - Public Domain Dedication</div>
+                <div>
+                    Esta obra ha sido dedicada al dominio público. Puedes copiar, modificar, distribuir 
+                    y usar esta obra, incluso con fines comerciales, sin necesidad de solicitar permiso.
+                </div>
+                <div class="cc0-badge">CC0 - DOMINIO PÚBLICO</div>
+                <div style="margin-top: 8px; font-size: 10px;">
+                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" class="cc0-link" target="_blank">
+                        Más información sobre CC0 1.0 Universal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+    
+  </body>
+  
+</html>
